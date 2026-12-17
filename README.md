@@ -31,9 +31,7 @@ JPG 등 다른 형식을 사용하면 이미지 구문의 확장자도 함께 �
 
 이메일과 비밀번호로 로그인하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/login.png`
-
-<!-- ![로그인 화면](docs/images/login.png) -->
+![로그인 화면](https://github.com/user-attachments/assets/0d720b46-e54f-45e9-810c-4545b425f9fb)
 
 ### 회원가입
 
