@@ -37,73 +37,85 @@ JPG 등 다른 형식을 사용하면 이미지 구문의 확장자도 함께 �
 
 새 사용자 계정을 생성하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/register.png`
+![회원가입 화면](https://github.com/user-attachments/assets/1448cfb1-fd5d-4df9-b0eb-88e6db417bb3)
 
-<!-- ![회원가입 화면](docs/images/register.png) -->
 
 ### 메인 대시보드
 
 계좌와 총 잔액, 로그인 세션 상태를 확인하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/dashboard.png`
+![메인 대시보드 화면](https://github.com/user-attachments/assets/226f121b-2ddf-4636-8acb-965244b7d404)
 
-<!-- ![메인 대시보드 화면](docs/images/dashboard.png) -->
+![메인 대시보드 화면](https://github.com/user-attachments/assets/2a79e49d-8032-443a-9ee8-cc7867a04537)
+
+![메인 대시보드 화면](https://github.com/user-attachments/assets/707ef5d0-e254-4ac7-a42d-efa4622bb9aa)
 
 ### 내 계좌
 
 본인 계좌 목록과 계좌 정보를 조회하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/accounts.png`
+![내 계좌 화면](https://github.com/user-attachments/assets/4dc542ad-4156-4db2-a665-05ef0941462e)
 
-<!-- ![내 계좌 화면](docs/images/accounts.png) -->
+![내 계좌 화면](https://github.com/user-attachments/assets/eedfbaca-0851-4de1-8589-79b7975f7bef)
+
 
 ### 이체
 
 본인 계좌 간 송금 내용을 입력하고 확인하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/transfer.png`
+![이체 화면](https://github.com/user-attachments/assets/be0ff7e0-2d26-4ad9-8b75-622afde12365)
 
-<!-- ![이체 화면](docs/images/transfer.png) -->
+![이체 화면](https://github.com/user-attachments/assets/525162e0-c66a-47a9-8d46-1acd71b940ac)
+
+![이체 화면](https://github.com/user-attachments/assets/fa631a63-07c2-44f6-9a20-b1357eab9bf9)
+
 
 ### 마이데이터
 
 월별 소비와 카테고리·소비처·기간별 추이를 확인하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/my-data.png`
 
-<!-- ![마이데이터 화면](docs/images/my-data.png) -->
+![마이데이터 화면](https://github.com/user-attachments/assets/e8fee430-fe94-4cda-8c48-52b62f6756c4)
+
+![마이데이터 화면](https://github.com/user-attachments/assets/adf2437a-50e2-4de6-8e19-07cd1817e3fd)
+
+![마이데이터 화면](https://github.com/user-attachments/assets/a651ce2c-8ad5-4dda-bd7f-5bdbe85c2fb3)
+
+![마이데이터 화면](https://github.com/user-attachments/assets/fed5fca4-0915-4f6c-b6f0-8f3a91cd31b7)
+
+![마이데이터 화면](https://github.com/user-attachments/assets/2fdbde69-37bd-46b6-b3ce-dca2191bdd74)
+
 
 ### 소비 리포트
 
 저장된 소비 리포트와 작성 이력을 확인하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/spending-reports.png`
+![소비 리포트 화면](https://github.com/user-attachments/assets/dfe746db-9823-4c57-aac3-37f4b24bdf48)
 
-<!-- ![소비 리포트 화면](docs/images/spending-reports.png) -->
+
+![소비 리포트 화면](https://github.com/user-attachments/assets/a3dfebee-69a6-4c58-8a9e-05579003ee24)
+
 
 ### 내 정보
 
 회원 정보와 본인 계좌 요약을 확인하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/profile.png`
-
-<!-- ![내 정보 화면](docs/images/profile.png) -->
+![내 정보 화면](https://github.com/user-attachments/assets/9cf9122c-5c49-4f64-a669-54815cf0e892)
 
 ### 이용안내
 
 서비스 이용 방법과 FAQ를 검색하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/help.png`
-
-<!-- ![이용안내 화면](docs/images/help.png) -->
+![내 정보 화면](https://github.com/user-attachments/assets/f8100638-88ec-4c40-bd8b-4510ed92fcb9)
 
 ### 챗봇
 
 본인 금융 데이터를 질문하고 답변과 이전 대화를 확인하는 화면입니다.
 
-> 사진 추가 예정 · `docs/images/chatbot.png`
+![챗봇 화면](https://github.com/user-attachments/assets/92d7b336-a061-4b34-92ca-a1567b8a78da)
 
-<!-- ![챗봇 화면](docs/images/chatbot.png) -->
+![챗봇 이전 대화 화면](https://github.com/user-attachments/assets/476f54b3-5918-4044-9826-11cbabcecccb)
+
 
 ## 기술 구성
 
