@@ -18,6 +18,95 @@ React·TypeScript 웹과 FastAPI로 구현한 금융거래 개발 프로젝트�
 금액은 서버에서 정수·`Decimal`, 웹에서 문자열·`BigInt`로 처리합니다.
 외부 은행 연계, 타인 송금, 이메일 인증·비밀번호 재설정·로그인 요청 빈도 제한은 아직 지원하지 않습니다.
 
+## 실행 화면
+
+로그인부터 금융 데이터 조회·분석까지 주요 화면을 소개합니다.
+현재는 화면별 사진을 추가할 자리를 마련해 두었습니다.
+
+사진은 `docs/images/`에 아래 각 항목의 파일명으로 저장하세요.
+해당 항목의 이미지 구문을 감싼 `<!--`와 `-->`를 제거하면 GitHub README에 사진이 표시됩니다.
+JPG 등 다른 형식을 사용하면 이미지 구문의 확장자도 함께 변경하세요.
+
+### 로그인
+
+이메일과 비밀번호로 로그인하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/login.png`
+
+<!-- ![로그인 화면](docs/images/login.png) -->
+
+### 회원가입
+
+새 사용자 계정을 생성하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/register.png`
+
+<!-- ![회원가입 화면](docs/images/register.png) -->
+
+### 메인 대시보드
+
+계좌와 총 잔액, 로그인 세션 상태를 확인하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/dashboard.png`
+
+<!-- ![메인 대시보드 화면](docs/images/dashboard.png) -->
+
+### 내 계좌
+
+본인 계좌 목록과 계좌 정보를 조회하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/accounts.png`
+
+<!-- ![내 계좌 화면](docs/images/accounts.png) -->
+
+### 이체
+
+본인 계좌 간 송금 내용을 입력하고 확인하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/transfer.png`
+
+<!-- ![이체 화면](docs/images/transfer.png) -->
+
+### 마이데이터
+
+월별 소비와 카테고리·소비처·기간별 추이를 확인하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/my-data.png`
+
+<!-- ![마이데이터 화면](docs/images/my-data.png) -->
+
+### 소비 리포트
+
+저장된 소비 리포트와 작성 이력을 확인하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/spending-reports.png`
+
+<!-- ![소비 리포트 화면](docs/images/spending-reports.png) -->
+
+### 내 정보
+
+회원 정보와 본인 계좌 요약을 확인하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/profile.png`
+
+<!-- ![내 정보 화면](docs/images/profile.png) -->
+
+### 이용안내
+
+서비스 이용 방법과 FAQ를 검색하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/help.png`
+
+<!-- ![이용안내 화면](docs/images/help.png) -->
+
+### 챗봇
+
+본인 금융 데이터를 질문하고 답변과 이전 대화를 확인하는 화면입니다.
+
+> 사진 추가 예정 · `docs/images/chatbot.png`
+
+<!-- ![챗봇 화면](docs/images/chatbot.png) -->
+
 ## 기술 구성
 
 | 역할      | 기술                                                               |
