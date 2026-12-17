@@ -1,5 +1,7 @@
 # FLOW 금융 도우미
 
+[에이전트 안내](../README.md) · [프로젝트 안내](../../README.md) · [대화 저장](memory/README.md)
+
 로그인한 사용자의 계좌·원장과 마이데이터 소비 분석을 조회해 답변합니다.
 기본 모델은 로컬 Ollama의 Qwen3-4B입니다. 이용 방법 질문은 FAQ 도구로 조회합니다.
 외부 AI API 키는 필요하지 않습니다. [LLM 실행 안내](../../docs/llm-development.md).
@@ -15,10 +17,10 @@
 - `knowledge/`, `services/`, `utils/`, `types/`, `index.ts`: 웹 FAQ 자료와 검색·답변 선택입니다.
 - `memory/`: Redis 대화 상태·요약·보관 설정·작업자입니다.
 - `tests/`: Python 질문 분류·답변 검증과 TypeScript FAQ 검증입니다.
-- 화면·스타일·대화 상태는 [`frontend/src/features/chatbot/`](../../frontend/src/features/chatbot/)에 있습니다.
+- 화면·스타일·대화 상태는 [`frontend/src/features/chatbot/`](../../frontend/src/features/chatbot/README.md)에 있습니다.
 
 DB 접근은 `backend/database/repositories/chatbot.py`, 인증과 HTTP 처리는
-`backend/api/routes/chatbot.py`가 인증과 HTTP 처리를 담당합니다.
+`backend/api/routes/chatbot.py`가 담당합니다.
 LLM이 선택한 함수는 `mcp/tools/registry.py`가 검증한 뒤 리소스를 통해 기존 DB 저장소를 호출합니다.
 소비 집계는 마이데이터 화면과 동일한 `agent/spending` 분석 함수를 재사용합니다.
 
@@ -90,4 +92,4 @@ npm run lint
 npm run build
 ```
 
-외부 AI API 키는 필요 없습니다. 대화 저장 기능을 사용하려면 Redis 실행·드라이버 설치·마이그레이션 `0009` 적용 후 API 서버를 재시작하세요.
+외부 AI API 키는 필요 없습니다. 대화 저장 기능을 사용하려면 Redis 실행·의존성 설치·`alembic upgrade head` 적용 후 API 서버를 재시작하세요.

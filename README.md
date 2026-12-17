@@ -6,28 +6,28 @@ React·TypeScript 웹과 FastAPI로 구현한 금융거래 개발 프로젝트�
 
 ## 주요 기능
 
-| 영역 | 구현 내용 |
-| --- | --- |
-| 인증 | 이메일 회원가입·로그인, JWT와 HttpOnly 쿠키 기반 서버 세션, 만료·갱신·로그아웃 |
-| 계좌 | KRW 계좌 개설, 고유 12자리 계좌번호, 계좌명 변경, 목록·상세 조회 |
-| 거래 | 본인 계좌 간 송금, 개발용 가상 충전, 원장 기록, 중복 요청 재처리와 결과 확인 |
-| 마이데이터 | 월별 소비, 카테고리·소비처·일별 추이, 거래 조건 검색, 가상 소비 데이터 생성 |
-| 소비 리포트 | 전월 비교·절약 가정, 근거 수치 검증, 생성 결과 저장·재사용·이력 조회 |
-| 금융 도우미 | 본인 금융 데이터·FAQ 질문, 후속 질문, 대화 종료 요약과 이전 대화 조회 |
+| 영역        | 구현 내용                                                                      |
+| ----------- | ------------------------------------------------------------------------------ |
+| 인증        | 이메일 회원가입·로그인, JWT와 HttpOnly 쿠키 기반 서버 세션, 만료·갱신·로그아웃 |
+| 계좌        | KRW 계좌 개설, 고유 12자리 계좌번호, 계좌명 변경, 목록·상세 조회               |
+| 거래        | 본인 계좌 간 송금, 개발용 가상 충전, 원장 기록, 중복 요청 재처리와 결과 확인   |
+| 마이데이터  | 월별 소비, 카테고리·소비처·일별 추이, 거래 조건 검색, 가상 소비 데이터 생성    |
+| 소비 리포트 | 전월 비교·절약 가정, 근거 수치 검증, 생성 결과 저장·재사용·이력 조회           |
+| 금융 도우미 | 본인 금융 데이터·FAQ 질문, 후속 질문, 대화 종료 요약과 이전 대화 조회          |
 
 금액은 서버에서 정수·`Decimal`, 웹에서 문자열·`BigInt`로 처리합니다.
 외부 은행 연계, 타인 송금, 이메일 인증·비밀번호 재설정·로그인 요청 빈도 제한은 아직 지원하지 않습니다.
 
 ## 기술 구성
 
-| 역할 | 기술 |
-| --- | --- |
-| 웹 | React 19, TypeScript, Vite, React Router |
-| API | Python 3.14 이상, FastAPI, Pydantic Settings |
-| 저장소 | PostgreSQL 18, SQLAlchemy 비동기 세션, Alembic |
-| 대화 상태 | Redis 8.2, 종료 문답·요약은 PostgreSQL에 보관 |
-| 로컬 AI | Ollama, 기본 모델 `qwen3:4b` |
-| 검사 | pytest, Ruff, mypy, Node.js 기본 테스트 러너, TypeScript, Prettier |
+| 역할      | 기술                                                               |
+| --------- | ------------------------------------------------------------------ |
+| 웹        | React 19, TypeScript, Vite, React Router                           |
+| API       | Python 3.14 이상, FastAPI, Pydantic Settings                       |
+| 저장소    | PostgreSQL 18, SQLAlchemy 비동기 세션, Alembic                     |
+| 대화 상태 | Redis 8.2, 종료 문답·요약은 PostgreSQL에 보관                      |
+| 로컬 AI   | Ollama, 기본 모델 `qwen3:4b`                                       |
+| 검사      | pytest, Ruff, mypy, Node.js 기본 테스트 러너, TypeScript, Prettier |
 
 브라우저는 `/api`로 요청하고, 개발 중에는 Vite가 FastAPI로 전달합니다.
 API는 PostgreSQL의 사용자·계좌·원장을 조회하며 Redis에서 활성 대화를 관리합니다.
@@ -38,21 +38,21 @@ API는 PostgreSQL의 사용자·계좌·원장을 조회하며 Redis에서 활�
 
 각 폴더의 구조·책임·개발 명령은 아래 README에서 확인할 수 있습니다.
 
-| 폴더 | 안내 |
-| --- | --- |
-| [`backend/`](backend/README.md) | API 실행·설정, 인증·계좌 계약과 DB 운영 |
-| [`backend/api/`](backend/api/README.md) | 라우터·인증·리포트 서비스·LLM 연동 |
-| [`backend/database/`](backend/database/README.md) | 모델·저장소·마이그레이션·시드 |
-| [`frontend/`](frontend/README.md) | 웹 구조, 화면별 기능, 프록시·검사·빌드 |
-| [`agent/`](agent/README.md) | 에이전트 경계와 공통 실행 구조 |
-| [`agent/chatbot/`](agent/chatbot/README.md) | 질문 해석·본인 데이터 조회·답변 생성 |
-| [`agent/chatbot/memory/`](agent/chatbot/memory/README.md) | 대화 저장·종료·요약·보관 정책 |
-| [`agent/report/`](agent/report/README.md) | 리포트 근거 검증·저장·재사용 |
-| [`agent/spending/`](agent/spending/README.md) | 소비 계산 기준과 공유 대시보드 |
-| [`mcp/`](mcp/README.md) | 읽기 전용 리소스·도구 계약·에이전트별 허용 목록 |
-| [`tests/`](tests/README.md) | 테스트 구성과 PostgreSQL·Redis 선택 통합 검사 |
-| [`docs/`](docs/README.md) | 기능별 실행·설계 문서 찾아보기 |
-| [`frontend/src/features/chatbot/`](frontend/src/features/chatbot/README.md) | 챗봇 UI·대화 상태·표현 로직 |
+| 폴더                                                                        | 안내                                            |
+| --------------------------------------------------------------------------- | ----------------------------------------------- |
+| [`backend/`](backend/README.md)                                             | API 실행·설정, 인증·계좌 계약과 DB 운영         |
+| [`backend/api/`](backend/api/README.md)                                     | 라우터·인증·리포트 서비스·LLM 연동              |
+| [`backend/database/`](backend/database/README.md)                           | 모델·저장소·마이그레이션·시드                   |
+| [`frontend/`](frontend/README.md)                                           | 웹 구조, 화면별 기능, 프록시·검사·빌드          |
+| [`agent/`](agent/README.md)                                                 | 에이전트 경계와 공통 실행 구조                  |
+| [`agent/chatbot/`](agent/chatbot/README.md)                                 | 질문 해석·본인 데이터 조회·답변 생성            |
+| [`agent/chatbot/memory/`](agent/chatbot/memory/README.md)                   | 대화 저장·종료·요약·보관 정책                   |
+| [`agent/report/`](agent/report/README.md)                                   | 리포트 근거 검증·저장·재사용                    |
+| [`agent/spending/`](agent/spending/README.md)                               | 소비 계산 기준과 공유 대시보드                  |
+| [`mcp/`](mcp/README.md)                                                     | 읽기 전용 리소스·도구 계약·에이전트별 허용 목록 |
+| [`tests/`](tests/README.md)                                                 | 테스트 구성과 PostgreSQL·Redis 선택 통합 검사   |
+| [`docs/`](docs/README.md)                                                   | 기능별 실행·설계 문서 찾아보기                  |
+| [`frontend/src/features/chatbot/`](frontend/src/features/chatbot/README.md) | 챗봇 UI·대화 상태·표현 로직                     |
 
 ## 빠른 시작
 

@@ -1,5 +1,24 @@
 # 마이데이터 리포트 에이전트
 
+선택 월과 전월의 실제 소비를 비교하고 근거를 검증한 서술형 리포트를 생성합니다.
+[에이전트 안내](../README.md) · [프로젝트 안내](../../README.md) · [LLM 설정](../../docs/llm-development.md)
+
+## 구조와 연동
+
+| 경로           | 역할                                                         |
+| -------------- | ------------------------------------------------------------ |
+| `agent.py`     | 리포트 명세·도구 선택·LLM 작성·출력 검증·계산 기반 대체 응답 |
+| `contracts.py` | 도구 선택·근거 토큰·리포트 출력 스키마                       |
+| `facts.py`     | 집계를 신뢰 가능한 근거 문장·토큰으로 변환                   |
+| `__init__.py`  | Python 패키지 진입점                                         |
+
+HTTP·저장 조율은 [`backend/api/application/reports.py`](../../backend/api/application/reports.py),
+DB 저장은 [`backend/database/repositories/spending_reports.py`](../../backend/database/repositories/spending_reports.py),
+화면은 [`frontend/src/features/spending/`](../../frontend/src/features/spending/)에서 담당합니다.
+계산 기준은 [소비 분석](../spending/README.md), 도구 권한은 [mcp](../../mcp/README.md)를 참고하세요.
+
+## 생성과 검증
+
 `agent.py`의 `SPEC`에 `role`, 순서가 있는 `steps`와 `use_tool`을 정의합니다.
 `get_agent_role_prompt()`는 `[Persona]`, `[Step-by-Step]`, `[MCP Tools]`, `[Report Format]`으로
 구성된 SYSTEM 프롬프트를 반환하며 실제 도구 선택과 리포트 작성에 사용됩니다.
@@ -76,12 +95,12 @@ LLM이 이 근거를 누락하거나 설정되지 않은 예산 달성을 언급
 마이데이터에는 작성 시각과 저장/새 작성 여부, **다시 분석**, **작성 이력 보기**를 표시합니다. 사이드바의 **소비 리포트**(`/spending-reports`)에서는 전체 또는 선택 월의 최근 10개 이력을 조회하고 작성 날짜·시각을 확인한 뒤 저장된 상세 내용을 열 수 있습니다. 이 화면에서는 LLM을 호출하지 않습니다.
 목록은 선택 월의 최근 10개 작성 이력을 표시하며 예전 버전의 수치를 현재 수치로 바꾸지 않습니다.
 
-| API | 동작 |
-| --- | --- |
-| `GET /api/v1/my-data/report?month=2026-12` | 변경 확인 후 재사용 또는 자동 생성 |
-| `POST /api/v1/my-data/report/refresh?month=2026-12`, 본문 `{}` | 수치가 같아도 새로 분석 |
-| `GET /api/v1/my-data/reports?month=2026-12` | 본인의 작성 이력 |
-| `GET /api/v1/my-data/reports/{id}` | 본인의 저장된 리포트와 당시 비교 수치 |
+| API                                                            | 동작                                  |
+| -------------------------------------------------------------- | ------------------------------------- |
+| `GET /api/v1/my-data/report?month=2026-12`                     | 변경 확인 후 재사용 또는 자동 생성    |
+| `POST /api/v1/my-data/report/refresh?month=2026-12`, 본문 `{}` | 수치가 같아도 새로 분석               |
+| `GET /api/v1/my-data/reports?month=2026-12`                    | 본인의 작성 이력                      |
+| `GET /api/v1/my-data/reports/{id}`                             | 본인의 저장된 리포트와 당시 비교 수치 |
 
 생성 권한은 DB의 짧은 임대로 조율하며 모델을 기다리는 동안 DB 트랜잭션을 열어 두지 않습니다.
 동시 요청은 `202`와 `Retry-After`로 대기하며 웹이 자동으로 재조회합니다.

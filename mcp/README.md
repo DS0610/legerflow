@@ -1,5 +1,7 @@
 # 금융 데이터 도구
 
+[프로젝트 안내](../README.md) · [에이전트 안내](../agent/README.md) · [API 안내](../backend/api/README.md)
+
 `resources/`는 DB·FAQ 조회 구현, `tools/`는 에이전트가 사용하는 도구 함수입니다.
 `contracts.py`가 입력을 검증하고 `tools/registry.py`가 에이전트별 권한을 제한합니다.
 현재는 FastAPI 안에서 호출하는 로컬 도구 레지스트리이며, 별도 JSON-RPC/stdio/HTTP MCP 서버를 실행하지 않습니다.
@@ -27,12 +29,12 @@ mcp/
 
 ## 도구와 권한
 
-| 함수 | 동작 | 사용 에이전트 |
-| --- | --- | --- |
-| `query_mydata` | 계좌·잔액·수입·소비·거래 조회 | 챗봇 |
-| `search_help` | 프로젝트 이용안내 FAQ 조회 | 챗봇 |
-| `get_monthly_spending` | 선택 월·전월의 카테고리별 증감과 증가·감소 기여도 | 리포트 |
-| `get_category_savings` | 관측 소비의 10·20% 감축 시 절약액과 줄인 뒤 소비 | 리포트 |
+| 함수                   | 동작                                              | 사용 에이전트 |
+| ---------------------- | ------------------------------------------------- | ------------- |
+| `query_mydata`         | 계좌·잔액·수입·소비·거래 조회                     | 챗봇          |
+| `search_help`          | 프로젝트 이용안내 FAQ 조회                        | 챗봇          |
+| `get_monthly_spending` | 선택 월·전월의 카테고리별 증감과 증가·감소 기여도 | 리포트        |
+| `get_category_savings` | 관측 소비의 10·20% 감축 시 절약액과 줄인 뒤 소비  | 리포트        |
 
 에이전트의 `SPEC.use_tool`만 모델에 노출합니다. 모델이 도구와 인자를 선택하면
 `use_tool()`이 허용 목록과 입력 스키마를 다시 검사한 다음 함수를 실행합니다.
@@ -52,3 +54,17 @@ mcp/
 합성 질문으로 문장 품질도 평가해야 합니다.
 
 실행 설정과 검사는 [LLM 개발 안내](../docs/llm-development.md)를 참고하세요.
+
+## 실행과 검사
+
+이 폴더의 서버를 따로 시작하지 않습니다. [빠른 시작](../README.md#빠른-시작)에 따라 FastAPI를 실행하면
+리소스 API도 등록됩니다. 가상환경 활성화 후 **저장소 루트**에서 검사합니다.
+
+```bash
+python -m pytest tests/chatbot/test_llm_agents.py tests/reports
+python -m mypy backend agent mcp
+```
+
+도구 추가 시 `contracts.py`의 입력 계약, `resources/` 조회, `tools/` 함수와 레지스트리,
+에이전트의 `SPEC.use_tool`을 함께 확인합니다. 임의 SQL·사용자 ID 입력을 허용하지 않고
+인증 문맥·계좌 소유권과 허용 목록 거절 동작을 검사합니다.
