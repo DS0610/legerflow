@@ -1,0 +1,59 @@
+# 금융거래 웹 서비스: Python 백엔드 및 개발 의존성
+# 대상 환경: Python 3.14. 설치: python -m pip install -r requirements.txt
+# 아래 범위는 초기 제안이며, 이 환경에서는 네트워크 제한으로 설치 검증하지 못함.
+# 전체 설치·테스트 통과 후 전이 의존성을 포함한 별도 잠금 파일을 생성할 것.
+# 개발 도구도 포함하므로 운영 배포 시 런타임 의존성을 별도 분리할 것.
+
+# API 서버 및 요청·응답 검증
+fastapi>=0.119.0,<1.0
+uvicorn[standard]>=0.38.0,<1.0
+pydantic>=2.12.0,<3.0
+pydantic-settings>=2.11.0,<3.0  # 환경 변수 및 .env 설정
+
+# PostgreSQL, 비동기 ORM, 스키마 마이그레이션
+SQLAlchemy[asyncio]>=2.0.44,<3.0
+psycopg[binary]>=3.3.0,<4.0  # 동기·비동기 공용 드라이버
+alembic>=1.17.0,<2.0
+
+# 대화 원문 임시 저장 (Redis 서버는 docker-compose.yaml에서 실행)
+redis>=6.4,<8.0
+
+# 로컬 JWT 발급·검증. 비밀번호 해시는 표준 hashlib.scrypt를 사용한다.
+PyJWT>=2.10.1,<3.0
+anyio>=4.0,<5.0  # 비밀번호 해싱의 동시 실행 제한과 스레드 오프로딩
+python-dotenv>=1.2.0,<2.0  # 로컬 JWT 키 설정 시 기존 .env 항목 보존
+
+# 로컬 LLM: Ollama + Qwen3-4B (qwen3:4b, Q4_K_M 양자화)
+# 모델은 pip 패키지가 아니므로 아래 명령으로 별도 설치한다.
+# 1. https://ollama.com/download/mac 에서 macOS용 Ollama를 설치하고 앱을 실행한다.
+# 2. 모델 다운로드: ollama pull qwen3:4b
+# 3. 대화 실행 확인: ollama run qwen3:4b (종료: /bye)
+# 모델은 ~/.ollama/models 에 보관되며 .venv 또는 저장소에 포함하지 않는다.
+# 로컬 API 기본 주소: http://127.0.0.1:11434
+# 백엔드는 아래 httpx로 Ollama API를 호출한다. 기본 활성화이며 LLM_ENABLED=false로 끈다.
+# 접속 설정: LLM_BASE_URL=http://127.0.0.1:11434, LLM_MODEL=qwen3:4b
+
+# 단위·통합·비동기 테스트, 분기 커버리지, 외부 HTTP 응답 모의
+pytest>=9.0.0,<10.0
+pytest-asyncio>=1.3.0,<2.0
+pytest-cov>=7.0.0,<8.0
+httpx>=0.28.1,<1.0  # 런타임 Ollama 호출 및 HTTP 테스트
+asgi-lifespan>=2.1.0,<3.0  # 비동기 API 테스트의 시작·종료 수명주기
+
+# 린트, 포맷, 정적 타입 검사
+ruff>=0.14.0,<1.0
+mypy>=1.19.0,<2.0
+
+# Python 표준 라이브러리인 decimal, uuid, logging은 별도 설치하지 않음.
+# PostgreSQL 서버, Docker Compose, Node.js LTS는 시스템 도구로 별도 설치.
+#
+# 프론트엔드는 pip로 설치할 수 없으므로 frontend/package.json에서 관리:
+# 런타임: react, react-dom, react-router-dom, @tanstack/react-query,
+# 개발: typescript, vite, @vitejs/plugin-react, @types/react, @types/react-dom,
+#       @types/node, eslint, @eslint/js, typescript-eslint,
+#       eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals,
+#       prettier, eslint-config-prettier, vitest, jsdom,
+#       @testing-library/react, @testing-library/dom,
+#       @testing-library/jest-dom, @testing-library/user-event,
+#       @playwright/test, openapi-typescript
+# npm 버전은 웹 프로젝트 초기화 시 호환성 검증 후 package-lock.json으로 고정.

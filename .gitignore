@@ -1,0 +1,69 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.envrc
+.secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Test and analysis output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+coverage.xml
+.nyc_output/
+
+# Build output and JavaScript dependencies
+build/
+dist/
+node_modules/
+*.tsbuildinfo
+.vite/
+
+# Runtime logs and local database files
+*.log
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite*-journal
+*.sqlite*-wal
+*.sqlite*-shm
+*.dump
+*.backup
+dump.rdb
+appendonly.aof
+appendonlydir/
+
+# OS and editor files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+*.swp
+*.swo
+*~
+
+# Local planning document
+blueprint.md

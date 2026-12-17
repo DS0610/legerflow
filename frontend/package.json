@@ -1,0 +1,33 @@
+{
+  "name": "financial-transaction-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run typecheck && npm run format:check",
+    "test": "node --test src/api/client.test.ts src/app/auth-store.test.ts src/features/accounts/opening-key.test.ts src/features/transfers/request-key.test.ts ../agent/chatbot/tests/knowledge.test.ts src/features/transactions/filters.test.ts src/features/chatbot/presentation.test.ts src/features/spending/period.test.ts src/features/spending/report-request.test.ts",
+    "format": "prettier --write . ../agent/chatbot ../agent/spending",
+    "format:check": "prettier --check . ../agent/chatbot ../agent/spending"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-router": "7.9.5"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "5.1.0",
+    "prettier": "3.5.3",
+    "typescript": "5.9.3",
+    "vite": "7.1.12"
+  }
+}

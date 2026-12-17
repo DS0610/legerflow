@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "financial-transaction-system"
+version = "0.1.0"
+description = "Financial transaction web service API"
+readme = "README.md"
+requires-python = ">=3.14"
+dynamic = ["dependencies"]
+
+# 초기 개발 환경에서는 requirements.txt를 의존성의 단일 원본으로 사용한다.
+# 운영 이미지 구성 단계에서 런타임과 개발 의존성을 분리한다.
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*", "agent", "agent.spending*", "agent.chatbot*", "agent.report*", "mcp*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"agent.chatbot" = ["knowledge/articles.json"]
+"backend.database.migrations" = ["script.py.mako", "versions/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "agent/spending/tests", "agent/chatbot/tests"]
+pythonpath = ["."]
+addopts = "-ra"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["postgres: opt-in tests requiring a running PostgreSQL database", "redis: opt-in tests requiring a running Redis database"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["backend", "agent", "mcp"]
+strict = true
+plugins = ["pydantic.mypy"]
+

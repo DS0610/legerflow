@@ -1,0 +1,226 @@
+.spending-agent {
+  margin-top: 24px;
+}
+.spending-agent h2 {
+  margin-top: 0;
+}
+.analysis-caption {
+  color: #65776b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.analysis-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.analysis-metrics article {
+  padding: 18px;
+  border-radius: 12px;
+  background: #f3f7f3;
+}
+.analysis-metrics span,
+.analysis-metrics small {
+  display: block;
+  color: #65776b;
+  font-size: 12px;
+}
+.analysis-metrics strong {
+  display: block;
+  margin: 10px 0;
+  color: #264b35;
+  font-size: clamp(18px, 2vw, 25px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.analysis-metrics .analysis-increase {
+  color: #9e583a;
+}
+.analysis-insights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.analysis-insight {
+  padding: 18px;
+  border: 1px solid #dfe7df;
+  border-radius: 12px;
+}
+.analysis-insight h3 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.analysis-insight p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #52645a;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.analysis-insight.increase {
+  border-top: 3px solid #bc835f;
+}
+.analysis-insight.decrease {
+  border-top: 3px solid #477c58;
+}
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+.analysis-grid > .panel {
+  min-width: 0;
+}
+.analysis-months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.analysis-months button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px;
+  background: transparent;
+  color: #53685a;
+  cursor: pointer;
+  min-width: 0;
+}
+.analysis-month-track {
+  display: flex;
+  height: 140px;
+  align-items: end;
+  background: #f3f7f3;
+  border-radius: 6px;
+}
+.analysis-month-track > span {
+  width: 100%;
+  border-radius: 6px;
+  background: #a1b7a2;
+}
+.analysis-months button[aria-pressed='true'] .analysis-month-track > span {
+  background: var(--green);
+}
+.analysis-months button[aria-pressed='true'] {
+  font-weight: 700;
+  color: #244332;
+}
+.analysis-months button:hover {
+  background: #f3f7f3;
+}
+.analysis-month-amount {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.analysis-merchants {
+  list-style-position: inside;
+  padding: 0;
+}
+.analysis-merchants li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #e7eee8;
+  font-size: 13px;
+}
+.analysis-merchants li > strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.analysis-merchants small {
+  display: block;
+  margin-top: 6px;
+  color: #65776b;
+}
+.analysis-days {
+  display: flex;
+  gap: 4px;
+  margin-top: 20px;
+}
+.analysis-days > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.analysis-day-track {
+  height: 120px;
+  display: flex;
+  align-items: end;
+}
+.analysis-day-track > span {
+  width: 100%;
+  background: #547e5d;
+  border-radius: 3px 3px 0 0;
+}
+.analysis-days small {
+  display: block;
+  min-height: 16px;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #65776b;
+}
+.analysis-data-table {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #52645a;
+}
+.analysis-data-table summary {
+  cursor: pointer;
+}
+.analysis-data-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+.report-comparison-table {
+  overflow-x: auto;
+}
+.report-comparison-table table {
+  min-width: 540px;
+}
+.report-comparison-table caption {
+  text-align: left;
+  padding: 10px 6px;
+}
+.analysis-data-table th,
+.analysis-data-table td {
+  text-align: left;
+  padding: 10px 6px;
+  border-bottom: 1px solid #e5ece6;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .analysis-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .analysis-insights {
+    grid-template-columns: 1fr;
+  }
+  .analysis-metrics {
+    gap: 10px;
+  }
+  .analysis-metrics article {
+    padding: 12px;
+  }
+  .analysis-months {
+    gap: 3px;
+  }
+}
+
+.analysis-merchants li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
